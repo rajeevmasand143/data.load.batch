@@ -1,0 +1,16 @@
+setup.py
+CommonService/__init__.py
+CommonService.egg-info/PKG-INFO
+CommonService.egg-info/SOURCES.txt
+CommonService.egg-info/dependency_links.txt
+CommonService.egg-info/requires.txt
+CommonService.egg-info/top_level.txt
+CommonService/async_opensearch/__init__.py
+CommonService/async_opensearch/client.py
+CommonService/async_opensearch/config.py
+CommonService/async_opensearch/connecting_aws.py
+CommonService/async_opensearch/indexing.py
+CommonService/async_opensearch/service.py
+CommonService/aws_async_lib/__init__.py
+CommonService/errors/__init__.py
+CommonService/errors/error_messages.py

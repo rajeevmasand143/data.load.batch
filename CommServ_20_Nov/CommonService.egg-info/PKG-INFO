@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: CommonService
+Version: 0.1.0
+Requires-Dist: opensearch-py
+Requires-Dist: boto3
+Requires-Dist: pydantic
+Requires-Dist: fastapi
+Requires-Dist: sentence-transformers
+Requires-Dist: tenacity
+Requires-Dist: aioboto3
+Requires-Dist: langchain
+Dynamic: requires-dist

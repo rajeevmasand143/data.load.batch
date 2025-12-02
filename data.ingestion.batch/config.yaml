@@ -1,0 +1,189 @@
+# ================================
+# S3 TO OPENSEARCH DATA LOADER CONFIGURATION
+# ================================
+
+# AWS Configuration
+aws:
+  profile: "Comm-Prop-Sandbox"
+  region: "us-east-1"
+
+# S3 Configuration
+s3:
+  bucket_name: "ei-proquest-bucket"
+  base_prefix: "RSS-Feed"
+  # base_prefix: "RSS-Feed" "ProQuest" "api/courtlistenerapi" "WebSearch"
+  # target_date: null  # Leave as null to use current date, or specify "YYYY-MM-DD" for specific date
+  target_date: "2025-11-27"
+# OpenSearch Configuration
+opensearch:
+  index_name: "ei_articles_index_test"
+
+# Document Processing Configuration
+processing:
+  chunking_required: true
+  chunking_method: "recursive"  # Options: "recursive", "fixed", etc.
+  chunk_size: 1500
+  chunk_overlap: 100
+  generate_embeddings: true
+
+# Field Mapping Configuration
+field_configuration:
+  text_fields:
+    - "data"
+    - "description"
+    - "reason_identified"
+    - "title"
+    - "published_time"
+    - "miscTopics"
+    - "naics_description"
+    - "last_update_time"
+    - "ingestion_time"
+    - "concerns"
+    - "emerging_risk_name"
+    - "case_name"
+    - "assigned_to"
+    - "cause"
+    - "court"
+  long_fields:
+    - "doc_id"
+    - "docket_id"
+    - "document_id"
+  date_fields:
+    - "published_timestamp"
+    - "last_updated_timestamp"
+    - "ingestion_timestamp"
+  keyword_fields:
+    - "url"
+    - "region"
+    - "naicscode"
+    - "source"
+    - "tag"
+    - "docket_number"
+  object_fields:
+    source_meta:
+      - "rss_entry"
+      - "title"
+  vector_fields:
+    - "data"
+    - "reason_identified"
+    - "title"
+  vector_config:
+    dimension: 1024
+    method_name: "hnsw"
+    space_type: "innerproduct"
+  bool_fields:
+    - "is_latest"
+
+# Output Configuration
+output:
+  failed_files_path: "failed_files.txt"
+
+# Search Configuration
+search:
+  max_results: 3000
+  url_field: "url"  # Field name to check for duplicate URLs
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# # ================================
+# # S3 CONFIGURATION
+# # ================================
+# s3:
+#   bucket_name: "ei-proquest-bucket"
+#   base_prefix: "api"
+#   region: "us-east-1"
+#   aws_profile: "Comm-Prop-Sandbox"
+
+# # ================================
+# # OPENSEARCH CONFIGURATION
+# # ================================
+# opensearch:
+#   index_name: "ei_articles_index"
+  
+#   # Field mappings for index
+#   field_configuration:
+#     text_fields:
+#       - "data"
+#       - "description"
+#       - "reason_identified"
+#       - "title"
+#       - "published_time"
+#       - "miscTopics"
+#       - "naics_description"
+#       - "last_update_time"
+#       - "injection_time"
+#       - "concerns"
+#       - "emerging_risk_name"
+    
+#     long_fields:
+#       - "doc_id"
+    
+#     keyword_fields:
+#       - "url"
+#       - "region"
+#       - "naicscode"
+#       - "source"
+#       - "tag"
+    
+#     object_fields:
+#       source_meta:
+#         - "rss_entry"
+#         - "title"
+    
+#     vector_fields:
+#       - "data"
+#       - "reason_identified"
+#       - "title"
+    
+#     vector_config:
+#       dimension: 1024
+#       method_name: "hnsw"
+#       space_type: "innerproduct"
+    
+#     bool_fields:
+#       - "is_latest"
+
+# # ================================
+# # PROCESSING CONFIGURATION
+# # ================================
+# processing:
+#   target_date: "2025-11-11"  # Format: YYYY-MM-DD, or "today" for current date
+#   failed_files_path: "failed_files.txt"
+  
+#   # Chunking configuration
+#   chunking:
+#     enabled: true
+#     method: "recursive"  # Options: recursive, fixed, semantic
+#     chunk_size: 1500
+#     chunk_overlap: 100
+  
+#   # Embedding configuration
+#   embeddings:
+#     enabled: true
+  
+#   # Duplicate checking
+#   duplicate_check:
+#     enabled: true
+#     field: "url"  # Field to check for duplicates
+#     search_size: 3000
+
+# # ================================
+# # LOGGING CONFIGURATION
+# # ================================
+# logging:
+#   level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+#   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

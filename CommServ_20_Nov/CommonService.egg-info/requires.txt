@@ -1,0 +1,8 @@
+opensearch-py
+boto3
+pydantic
+fastapi
+sentence-transformers
+tenacity
+aioboto3
+langchain

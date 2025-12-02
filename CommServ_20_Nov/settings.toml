@@ -1,0 +1,43 @@
+[default]
+# ---------- General ----------
+project_name = "common_service_lib"
+
+# ---------- AWS S3 ----------
+aws_region = "us-east-1"
+s3_bucket = "test-bucket"
+s3_prefix = "data/"
+s3_endpoint_url = ""
+s3_max_retries = 3
+
+profile_name = "Comm-Prop-Sandbox"
+aws_access_key_id = ""
+aws_secret_access_key = ""
+aws_session_token = ""
+endpoint_url = ""
+use_ssl = true
+verify_ssl = true
+ca_bundle_path = ""
+connect_timeout = 60
+read_timeout = 60
+max_retry_attempts = 3
+retry_mode = "adaptive"
+max_pool_connections = 50
+signature_version = "s3v4"
+addressing_style = "auto"
+default_encoding = "utf-8"
+max_list_objects = 1000
+
+# ---------- OpenSearch ----------
+os_endpoint = "https://my-opensearch.us-east-1.aoss.amazonaws.com"
+os_index_prefix = "test-news-articles"
+region_name = "us-east-1"
+
+# ---------- Chunking ----------
+chunk_size = 500
+
+
+[production]
+aws_region = "us-east-1"
+s3_bucket = "prod-bucket"
+os_endpoint = "https://prod-opensearch.us-east-1.aoss.amazonaws.com"
+chunk_size = 1000
